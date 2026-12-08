@@ -1,10 +1,6 @@
 """wafer-to-watt — live demo (Streamlit Community Cloud).
 
-Reads the committed snapshot under data/snapshots/*.jsonl and shows the
-accelerator-commitment edges parsed from a synthetic 8-K-style fixture: who
-committed how much of which silicon to whom, with confidence intervals and an
-evidence anchor on every edge. The fixture rows are illustrative, not real
-disclosures. No network, no secrets — runs entirely off the committed snapshot.
+Reads dated hardware commitments from public filings and a separate illustrative fixture.
 
 Deploy: Streamlit Community Cloud -> New app -> repo AthenaTheOwl/wafer-to-watt,
 branch main, main file streamlit_app.py.
@@ -25,7 +21,7 @@ sys.path.insert(0, str(REPO / "src"))
 from wtw.parser import paragraphs_from_text, parse_paragraphs  # noqa: E402
 from wtw.ranking import describe_edge, describe_tie, rank_rows, strongest_edges  # noqa: E402
 from wtw.report import ILLUSTRATIVE_NOTE  # noqa: E402
-from wtw.validation import check_rows  # noqa: E402
+from wtw.validation import check_rows, read_jsonl  # noqa: E402
 
 # synthetic fixture anchor; .invalid is a reserved TLD and never resolves
 FIXTURE_URL = "https://example.invalid/fixtures/edgar/2026q2_8k_fixture.html"
@@ -38,28 +34,16 @@ EXAMPLE_8K = """<html><body>
 </body></html>"""
 
 
-def load_rows() -> tuple[list[dict], str]:
-    files = sorted(SNAPSHOTS.glob("*.jsonl"))
-    if not files:
-        return [], ""
-    latest = files[-1]
-    rows = [
-        json.loads(line)
-        for line in latest.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-    return rows, latest.stem
-
-
 st.set_page_config(page_title="wafer-to-watt — accelerator commitments", layout="wide")
 st.title("wafer-to-watt")
-st.caption(
-    "accelerator commitment edges parsed from a synthetic 8-K-style fixture — who "
-    "committed how much of which silicon to whom, each edge carrying a confidence "
-    "interval and an evidence anchor. a pipeline proof, not a live allocation claim."
-)
+files = sorted(SNAPSHOTS.glob("*.jsonl"), reverse=True)
+selected = st.selectbox("Snapshot quarter", files, format_func=lambda path: path.stem)
+rows = []
+quarter = ""
+if selected is not None:
+    rows = read_jsonl(selected)
+    quarter = selected.stem
 
-rows, quarter = load_rows()
 if not rows:
     st.warning("no snapshot found under data/snapshots/*.jsonl — run `python -m wtw build` first")
     st.stop()
@@ -68,6 +52,8 @@ illustrative = any(r.get("extraction_mode") == "fixture" for r in rows)
 st.subheader(f"commitment snapshot — {quarter}" + (" (illustrative)" if illustrative else ""))
 if illustrative:
     st.warning(ILLUSTRATIVE_NOTE)
+else:
+    st.caption("Manually checked filings. The confidence band grades evidence for the order quantity. Delivery has its own evidence trail.")
 
 disclosed = sum(1 for r in rows if not r.get("inferred"))
 inferred = len(rows) - disclosed
@@ -203,10 +189,3 @@ if st.button("parse + validate", type="primary"):
 
     with st.expander("raw extracted edges (jsonl, exactly what the gate saw)"):
         st.code("\n".join(json.dumps(r, sort_keys=True) for r in rows) or "(no edges)", language="json")
-
-st.caption(
-    "v0.1 ships one illustrative fixture quarter. the parser, model, and validation live in "
-    "`src/wtw/`; the snapshot view above reads the committed `data/snapshots/*.jsonl`, "
-    "and the section below it drives those same `src/wtw/` functions live on your input. "
-    "repo: github.com/AthenaTheOwl/wafer-to-watt"
-)

@@ -1,67 +1,19 @@
 # wafer-to-watt
 
-One edge says a vendor committed 50,000 accelerator systems to a buyer, on the record.
-Another says a second vendor's 120,000 custom-accelerator wafers are inferred from
-capacity language — nobody signed for them. wafer-to-watt is the ledger that keeps those
-two kinds of claim in different columns.
+Exascale could buy up to 128 GPU servers under two agreements with Compal. By November 3 it had placed a firm order for 16. Those two numbers describe the same purchase program. Adding them would overstate demand. [Exascale Form 8-K, Item 1.01](https://www.sec.gov/Archives/edgar/data/2109869/000182912626012120/exascalelabs_8k.htm)
 
-Both edges come from the illustrative fixture v0.1 ships, not from real filings: the
-vendors (Vendor A–D), buyers, quantities and evidence anchors in
-`data/snapshots/2026q2.jsonl` are synthetic and are not real disclosures.
-
-## What it does
-
-CoWoS is sold out into 2026 and HBM is allocated through 2027, so the labs placing
-multi-billion-dollar accelerator orders are all reaching for the same scarce silicon.
-Who actually got which slots is buried in 8-Ks and earnings transcripts. Sell-side
-notes paraphrase the same channel checks; the structured ground truth doesn't exist in
-one place.
-
-wafer-to-watt is built to parse public accelerator commitments into a typed graph: who
-is buying what from whom, how much, and how sure we are. Every edge carries an evidence
-URL anchor; in a live snapshot a disclosed edge's anchor is the SEC filing it came from.
-An inferred edge carries a lower confidence band and says so. The line between a filing
-and a rumor is the whole product, so the schema refuses to let them blur. v0.1 ships one
-illustrative fixture quarter as a checked-in snapshot; its edges are synthetic and its
-anchors are reserved `.invalid` placeholders, not real disclosures.
+The [Q4 interim report](reports/2026q4-allocations.md) follows the order through the deposit on its first 12 servers. The ledger counts hardware in the unit the buyer ordered and gives each edge a source, a date and a disclosure status. Its evidence grades describe the support for the quantity and carry no prediction of delivery.
 
 ## Try it
 
-The CLI has three verbs, all offline against a committed, synthetic 8-K-style fixture:
-
 ```powershell
-python -m wtw show                  # ranked, readable view of the latest snapshot
-python -m wtw build --quarter 2026q2  # re-parse the fixture -> snapshot + report
-python -m wtw validate              # gate every snapshot (evidence anchors, inferred share)
+python -m wtw show
+python -m wtw show --snapshot data/snapshots/2026q2.jsonl
+python -m wtw build --quarter 2026q2
+python -m wtw validate
 ```
 
-`show` reads `data/snapshots/2026q2.jsonl` and prints the commitment edges ranked
-disclosed-first by confidence. Quantity orders edges only within one unit: 50,000
-systems and 9,000 wafers are not comparable numbers. The headline names the strongest
-edge, or states the tie and lists the tied edges when their units differ:
-
-```
-wafer-to-watt — accelerator commitment snapshot, 2026q2
-illustrative fixture data: vendors, buyers, quantities and evidence anchors are synthetic, not real disclosures
-4 edge(s): 3 disclosed, 1 inferred, ranked disclosed-first by confidence; quantity orders edges only within a unit
-
-from       to                         flow                quantity  unit                              conf  status
-------------------------------------------------------------------------------------------------------------------
-Vendor A   CloudCo AI Factory         accelerator_commit    50,000  GB200 systems              0.90-0.98  disclosed
-Vendor B   ResearchGrid Compute       accelerator_commit    18,000  MI300 accelerators         0.90-0.98  disclosed
-Vendor D   Public Sector Compute Rese wafer_start            9,000  custom accelerator wafers  0.90-0.98  disclosed
-Vendor C   Atlas Hyperscale           wafer_start          120,000  custom accelerator wafers  0.70-0.88  inferred
-
-strongest edge: tie — 3 disclosed edges share the top confidence 0.90-0.98; their quantities are in different units, so none outranks the others:
-  Vendor A -> CloudCo AI Factory — 50,000 GB200 systems (disclosed, confidence 0.90-0.98). evidence: https://example.invalid/fixtures/edgar/2026q2_8k_fixture.html#p1
-  Vendor B -> ResearchGrid Compute — 18,000 MI300 accelerators (disclosed, confidence 0.90-0.98). evidence: https://example.invalid/fixtures/edgar/2026q2_8k_fixture.html#p2
-  Vendor D -> Public Sector Compute Reserve — 9,000 custom accelerator wafers (disclosed, confidence 0.90-0.98). evidence: https://example.invalid/fixtures/edgar/2026q2_8k_fixture.html#p4
-```
-
-The disclosed rows sit at the top with their evidence anchors. The inferred row sits at
-the bottom with a wider band, where it belongs. The three disclosed rows tie on
-confidence and come in three units, so none outranks the others and the headline lists
-all three.
+The default opens the latest snapshot. The 2026 Q4 interim ledger contains one manually checked SEC filing case as of December 8. The Q2 archive contains four synthetic edges and exercises the fixture parser, cross-unit ranking and inferred-quantity labels.
 
 ## Live demo
 
@@ -95,7 +47,7 @@ branch `main`, main file `streamlit_app.py`.
 
 ```
 src/wtw/          parser, models, report, validation, cli
-data/snapshots/   2026q2.jsonl — the one illustrative fixture quarter v0.1 ships
+data/snapshots/   dated JSONL ledgers, including the Q2 illustrative fixture
 data/raw/         the synthetic 8-K fixture (other cached filings gitignored)
 reports/          checked-in quarterly markdown
 schemas/  specs/  decisions/  tests/  docs/

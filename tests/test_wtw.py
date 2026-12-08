@@ -78,7 +78,7 @@ def test_inferred_share_gate() -> None:
 
 def test_cli_show_prints_ranked_snapshot() -> None:
     result = subprocess.run(
-        [sys.executable, "-m", "wtw", "show"],
+        [sys.executable, "-m", "wtw", "show", "--snapshot", "data/snapshots/2026q2.jsonl"],
         cwd=ROOT,
         text=True,
         encoding="utf-8",
