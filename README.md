@@ -39,7 +39,7 @@ branch `main`, main file `streamlit_app.py`.
 - [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map) is the
   parent graph; this repo narrows to the accelerator-commitment edges.
 - [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon) scores the grid side of
-  the same demand curve — phantom megawatts where this counts phantom wafers.
+  the same demand curve: phantom megawatts where this counts phantom wafers.
 - [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar) shares the
   evidence-pipeline pattern: every edge anchored to a source or marked inferred.
 

@@ -1,4 +1,4 @@
-# First PR — wafer-to-watt
+# First PR: wafer-to-watt
 
 The literal first PR after the scaffold. Narrow scope: the EDGAR
 fetch path, the 8-K parser, and the commitment schema.
@@ -20,30 +20,30 @@ the rest of the pipeline.
 
 ## Files added
 
-- `pyproject.toml` — deps: `httpx`, `lxml`, `polars`, `pyarrow`,
+- `pyproject.toml`: deps: `httpx`, `lxml`, `polars`, `pyarrow`,
   `pydantic`, `jsonschema`, `jinja2`, `pytest`, `ruff`.
 - `src/wtw/__init__.py`
 - `src/wtw/extraction/__init__.py`
-- `src/wtw/extraction/base.py` — pydantic `Commitment` model and
+- `src/wtw/extraction/base.py`: pydantic `Commitment` model and
   the `ExtractionAdapter` protocol.
-- `src/wtw/extraction/edgar_8k_parser.py` — `httpx` client with the
+- `src/wtw/extraction/edgar_8k_parser.py`: `httpx` client with the
   declared User-Agent and a token-bucket rate limit; lxml-based
   paragraph extraction; commitment-grammar pattern set.
-- `schemas/commitment.schema.json` — v0 edge row shape.
-- `schemas/entity.schema.json` — canonical entity row shape.
-- `data/raw/edgar/2026q2_8k_fixture.html` — a synthetic
+- `schemas/commitment.schema.json`: v0 edge row shape.
+- `schemas/entity.schema.json`: canonical entity row shape.
+- `data/raw/edgar/2026q2_8k_fixture.html`: a synthetic
   four-paragraph 8-K-style fixture, not a real filing: its vendors
   (Vendor A-D), buyers and quantities are invented. Small enough to
   commit, and enough to exercise the parser's paragraph-extraction
   path. No real cached filing is committed.
-- `tests/test_edgar_8k_parser.py` — runs the parser on the fixture,
+- `tests/test_edgar_8k_parser.py`: runs the parser on the fixture,
   asserts the expected commitment candidates are emitted and that
   each candidate carries a `source_url` anchored to the fixture.
-- `tests/test_schemas_self.py` — validates each schema against
+- `tests/test_schemas_self.py`: validates each schema against
   JSON Schema 2020-12.
-- `scripts/validate_schemas.py` — walks `schemas/` plus any
+- `scripts/validate_schemas.py`: walks `schemas/` plus any
   `data/snapshots/*.parquet` and exits 1 on mismatch.
-- `decisions/DEC-WTW-001-commitments-schema.md` — names the v0
+- `decisions/DEC-WTW-001-commitments-schema.md`: names the v0
   edge shape and the alternatives that were rejected.
 
 ## Files not in this PR

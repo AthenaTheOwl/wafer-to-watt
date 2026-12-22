@@ -1,4 +1,4 @@
-# Requirements — 0001-foundation (wafer-to-watt)
+# Requirements: 0001-foundation (wafer-to-watt)
 
 Brand prefix: `WTW`.
 

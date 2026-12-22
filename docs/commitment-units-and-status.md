@@ -10,5 +10,5 @@ The next proposed fixture uses one commitment that appears in two filings and is
 
 ## See also
 
-- `src/wtw/validation.py` — the confidence gate described above.
-- `src/wtw/ranking.py` — ranking that orders quantities only within a unit.
+- `src/wtw/validation.py`: the confidence gate described above.
+- `src/wtw/ranking.py`: ranking that orders quantities only within a unit.
