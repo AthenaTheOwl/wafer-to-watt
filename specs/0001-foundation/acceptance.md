@@ -1,4 +1,4 @@
-# Acceptance — 0001-foundation (wafer-to-watt)
+# Acceptance: 0001-foundation (wafer-to-watt)
 
 v0 is done when the following commands all succeed on a clean clone.
 

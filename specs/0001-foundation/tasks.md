@@ -1,8 +1,8 @@
-# Tasks — 0001-foundation (wafer-to-watt)
+# Tasks: 0001-foundation (wafer-to-watt)
 
 Ordered for the first two to three PRs after this scaffold lands.
 
-## PR 1 — EDGAR fetch plus 8-K parser
+## PR 1: EDGAR fetch plus 8-K parser
 
 - [ ] Add `pyproject.toml` with `httpx`, `lxml`, `polars`, `pyarrow`, `pydantic`, `jsonschema`, `jinja2`, `pytest`, `ruff`.
 - [ ] Add `schemas/commitment.schema.json`.
@@ -14,7 +14,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `scripts/validate_schemas.py`.
 - [ ] Add `decisions/DEC-WTW-001-commitments-schema.md`.
 
-## PR 2 — transcripts plus graph builder
+## PR 2: transcripts plus graph builder
 
 - [ ] Add `src/wtw/extraction/earnings_transcript.py` reading from a fixture transcript file.
 - [ ] Add `src/wtw/graph/entities.py` plus `data/entities.yaml` alias table.
@@ -24,7 +24,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `decisions/DEC-WTW-002-cytoscape-encoding.md`.
 - [ ] Add `decisions/DEC-WTW-003-transcript-source.md`.
 
-## PR 3 — first report plus citation-faithfulness eval
+## PR 3: first report plus citation-faithfulness eval
 
 - [ ] Add `src/wtw/render/report.py` plus the Jinja template.
 - [ ] Add `src/wtw/render/pdf.py`.

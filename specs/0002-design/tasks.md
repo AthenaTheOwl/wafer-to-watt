@@ -1,4 +1,4 @@
-# tasks — 0002-design
+# tasks: 0002-design
 
 - [x] Add cached filing-style fixture.
 - [x] Add parser and commitment model.

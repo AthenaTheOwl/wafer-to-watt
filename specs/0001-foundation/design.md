@@ -1,4 +1,4 @@
-# Design — 0001-foundation (wafer-to-watt)
+# Design: 0001-foundation (wafer-to-watt)
 
 ## Shape
 
@@ -12,42 +12,42 @@ the report, the PDF, and the Cytoscape JSON.
 
 ### Extraction (`src/extraction/`)
 
-- `edgar_8k_parser.py` — fetches and parses 8-K filings from EDGAR
+- `edgar_8k_parser.py`: fetches and parses 8-K filings from EDGAR
   for the configured ticker set. Extracts paragraphs that match the
   commitment grammar (purchase obligations, capacity commitments,
   multi-year contracts named to a specific accelerator family).
   Output: raw `Commitment` candidates per filing.
-- `earnings_transcript.py` — parses earnings-call transcripts for
+- `earnings_transcript.py`: parses earnings-call transcripts for
   the configured ticker set; extracts management quotes that name
   specific accelerator commitments, CoWoS share, HBM stack count.
   Output: raw `Commitment` candidates per transcript.
-- `base.py` — declares the `Commitment` model and the
+- `base.py`: declares the `Commitment` model and the
   `ExtractionAdapter` protocol.
 
 ### Graph (`src/graph/`)
 
-- `commitments.py` — takes raw `Commitment` candidates and merges
+- `commitments.py`: takes raw `Commitment` candidates and merges
   them into the commitments graph. Reconciles overlapping
   disclosures (same buyer, same vendor, same quarter, same flow)
   into one edge with widened confidence interval. Marks
   inferred edges where the extraction rule produced the value
   rather than the source.
-- `entities.py` — entity-resolution layer that maps
+- `entities.py`: entity-resolution layer that maps
   "NVIDIA Corporation", "NVDA", "Nvidia" to one canonical entity
   ID. Driven by a small checked-in alias table.
 
 ### Render (`src/render/`)
 
-- `cytoscape_export.py` — emits the quarterly graph as Cytoscape
+- `cytoscape_export.py`: emits the quarterly graph as Cytoscape
   JSON with the agreed color encoding for inferred vs disclosed
   edges.
-- `report.py` — emits the quarterly markdown report from the
+- `report.py`: emits the quarterly markdown report from the
   snapshot parquet and a Jinja template.
-- `pdf.py` — pandoc wrapper.
+- `pdf.py`: pandoc wrapper.
 
 ### Eval (`eval/`)
 
-- `citation_faithfulness.py` — loads a hand-labeled validation set
+- `citation_faithfulness.py`: loads a hand-labeled validation set
   (`eval/validation_set.yaml`) and asserts every edge's evidence
   URL contains the claimed quantity within the cited paragraph.
   Reports a faithfulness score; fails if below 0.95.
