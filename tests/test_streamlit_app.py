@@ -39,4 +39,5 @@ def test_app_opens_public_order_by_default() -> None:
     at = _run()
     assert "2026q4" in at.subheader[0].value
     assert "16 NVIDIA HGX B300 servers" in at.info[0].value
+    assert any("do not add quantities" in w.value and "Exascale Labs Holdings" in w.value for w in at.warning)
     assert ILLUSTRATIVE_NOTE not in [w.value for w in at.warning]

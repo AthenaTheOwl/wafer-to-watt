@@ -1,4 +1,4 @@
-from src.wtw.ranking import describe_tie, rank_rows, strongest_edges
+from src.wtw.ranking import describe_tie, pass_through_note, rank_rows, strongest_edges
 
 
 def _edge(edge_id: str, quantity: float, unit: str, **overrides: object) -> dict[str, object]:
@@ -90,3 +90,11 @@ def test_bands_with_the_same_midpoint_tie_despite_float_rounding() -> None:
     c = _edge("c", 1, "GB200 systems", confidence_low=0.80, confidence_high=0.90)
     d = _edge("d", 1, "custom accelerator wafers", confidence_low=0.75, confidence_high=0.95)
     assert sorted(_ids(strongest_edges([c, d]))) == ["c", "d"]
+
+
+def test_resold_hardware_is_flagged_only_when_the_unit_matches() -> None:
+    bought = {"from_entity": "Maker", "to_entity": "Middle", "quantity_unit": "servers"}
+    resold = {"from_entity": "Middle", "to_entity": "Buyer", "quantity_unit": "servers"}
+    assert "Middle (servers)" in pass_through_note([bought, resold])
+    assert pass_through_note([bought]) is None
+    assert pass_through_note([bought, {**resold, "quantity_unit": "wafers"}]) is None

@@ -39,6 +39,20 @@ def rank_rows(rows: list[Row]) -> list[Row]:
     return sorted(ordered, key=_rank, reverse=True)
 
 
+def pass_through_note(rows: list[Row]) -> str | None:
+    """Warn when a company both receives and supplies the same unit.
+
+    Its purchase and its resale can cover the same hardware, so the quantities
+    must not be added.
+    """
+    received = {(r.get("to_entity"), r.get("quantity_unit")) for r in rows}
+    supplied = {(r.get("from_entity"), r.get("quantity_unit")) for r in rows}
+    both = sorted(f"{entity} ({unit})" for entity, unit in received & supplied)
+    if not both:
+        return None
+    return f"do not add quantities: bought and resold by {', '.join(both)}; the same hardware may appear twice"
+
+
 def strongest_edges(rows: list[Row]) -> list[Row]:
     """Return the edge(s) holding the top rank.
 
