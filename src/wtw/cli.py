@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from .parser import parse_commitments
-from .ranking import describe_edge, describe_tie, rank_rows, strongest_edges
+from .ranking import describe_edge, describe_tie, pass_through_note, rank_rows, strongest_edges
 from .report import ILLUSTRATIVE_NOTE, render_report, write_jsonl
 from .validation import read_jsonl, validate_snapshot
 
@@ -84,6 +84,9 @@ def show_snapshot(path: Path) -> int:
             f"{float(r['confidence_low']):.2f}-{float(r['confidence_high']):.2f}  "
             f"{status}"
         )
+    note = pass_through_note(rows)
+    if note:
+        print(f"\n{note}")
     top = strongest_edges(rows)
     if len(top) == 1:
         print(f"\nstrongest edge: {describe_edge(top[0])}")

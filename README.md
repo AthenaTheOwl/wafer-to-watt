@@ -2,7 +2,9 @@
 
 Exascale could buy up to 128 GPU servers under two agreements with Compal. By November 3 it had placed a firm order for 16. Those two numbers describe the same purchase program. Adding them would overstate demand. [Exascale Form 8-K, Item 1.01](https://www.sec.gov/Archives/edgar/data/2109869/000182912626012120/exascalelabs_8k.htm)
 
-The [Q4 interim report](reports/2026q4-allocations.md) follows the order through the deposit on its first 12 servers. The ledger counts hardware in the unit the buyer ordered and gives each edge a source, a date and a disclosure status. Its evidence grades describe the support for the quantity and carry no prediction of delivery.
+Twelve of those servers appear to have a new owner. Exascale's November filing said 12 of the 16 were expected to go to a customer. On December 21 it named Sunon as the buyer of a 12-server cluster on matching terms, paid in full. The ledger keeps the purchase and the resale as separate edges and warns against adding them. [Exascale Form 10-Q, Note 17](https://www.sec.gov/Archives/edgar/data/2109869/000182912626012515/exascalelabs_10q.htm) · [Exascale press release, Exhibit 99.1](https://www.sec.gov/Archives/edgar/data/2109869/000118518526006164/exascaleex99-1.htm)
+
+The [Q4 interim report](reports/2026q4-allocations.md) follows both deals. The ledger counts hardware in the unit the buyer ordered and gives each edge a source, a date and a disclosure status. Its evidence grades describe the support for the quantity and carry no prediction of delivery.
 
 ## Try it
 
@@ -13,7 +15,7 @@ python -m wtw build --quarter 2026q2
 python -m wtw validate
 ```
 
-The default opens the latest snapshot. The 2026 Q4 interim ledger contains one manually checked SEC filing case as of December 8. The Q2 archive contains four synthetic edges and exercises the fixture parser, cross-unit ranking and inferred-quantity labels.
+The default opens the latest snapshot. The 2026 Q4 interim ledger contains two manually checked edges from Exascale's SEC filings as of December 25. The Q2 archive contains four synthetic edges and exercises the fixture parser, cross-unit ranking and inferred-quantity labels.
 
 ## Live demo
 

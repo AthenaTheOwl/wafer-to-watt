@@ -19,7 +19,7 @@ SNAPSHOTS = REPO / "data" / "snapshots"
 # make the real engine importable: src/wtw is the package, drive it directly.
 sys.path.insert(0, str(REPO / "src"))
 from wtw.parser import paragraphs_from_text, parse_paragraphs  # noqa: E402
-from wtw.ranking import describe_edge, describe_tie, rank_rows, strongest_edges  # noqa: E402
+from wtw.ranking import describe_edge, describe_tie, pass_through_note, rank_rows, strongest_edges  # noqa: E402
 from wtw.report import ILLUSTRATIVE_NOTE  # noqa: E402
 from wtw.validation import check_rows, read_jsonl  # noqa: E402
 
@@ -92,6 +92,10 @@ st.dataframe(
     use_container_width=True,
     hide_index=True,
 )
+
+note = pass_through_note(shown)
+if note:
+    st.warning(note)
 
 top = strongest_edges(shown)
 if len(top) == 1:
